@@ -27,7 +27,7 @@
             min-height: 100vh;
         }
 
-       .container {
+        .container {
             width: 90%;
             max-width: 1000px;
             margin: 0 auto;
@@ -83,7 +83,7 @@
             flex: 1;
         }
 
-       .pixel-border {
+        .pixel-border {
             border: 2px solid #F1E3F0;
             box-shadow: 3px 3px 0 #e8ccff;
             background-color: white;
@@ -92,16 +92,16 @@
             box-sizing: border-box;
         }
 
-       .nav-links {
+        .nav-links {
             list-style-type: none;
             padding: 0;
         }
 
-       .nav-links li {
+        .nav-links li {
             margin-bottom: 8px;
         }
 
-       .nav-links a {
+        .nav-links a {
             display: block;
             padding: 6px 8px;
             background-color: #f0d5ff;
@@ -111,22 +111,22 @@
             border-left: 3px solid #d9a3ff;
         }
 
-       .nav-links a:hover {
+        .nav-links a:hover {
             background-color: #d9a3ff;
             color: white;
             transform: translateX(3px);
         }
 
-       .social-links {
+        .social-links {
             list-style-type: none;
             padding: 0;
         }
 
-       .social-links li {
+        .social-links li {
             margin-bottom: 10px;
         }
 
-       .social-links a {
+        .social-links a {
             display: block;
             padding: 8px 10px;
             background-color: #f0d5ff;
@@ -136,7 +136,7 @@
             border-left: 4px solid #d9a3ff;
         }
 
-       .social-links a:hover {
+        .social-links a:hover {
             background-color: #d9a3ff;
             color: white;
             transform: translateX(5px);
@@ -150,7 +150,7 @@
             border-top: 3px solid #d9a3ff;
         }
 
-       .comment-form textarea {
+        .comment-form textarea {
             width: 100%;
             padding: 6px;
             margin-bottom: 6px;
@@ -158,7 +158,7 @@
             font-family: inherit;
         }
 
-       .comment-form button {
+        .comment-form button {
             background-color: #d9a3ff;
             color: white;
             border: none;
@@ -167,11 +167,11 @@
             font-family: inherit;
         }
 
-       .comment-form button:hover {
+        .comment-form button:hover {
             background-color: #c28fe6;
         }
 
-       .avatar-img {
+        .avatar-img {
             width: 80px;
             height: 80px;
             object-fit: cover;
@@ -198,7 +198,7 @@
         }
 
         /* 当天日期样式 */
-       .today {
+        .today {
             background-color: #d9a3ff;
             color: white;
         }
@@ -210,12 +210,12 @@
             font-size: 12px;
         }
 
-       .avatar-section {
+        .avatar-section {
             display: flex;
             align-items: center;
         }
 
-       .avatar-section div {
+        .avatar-section div {
             margin-left: 10px;
         }
 
@@ -253,26 +253,26 @@
         }
 
         /* 聊天框样式 */
-       .chatbox {
+        .chatbox {
             border: 2px solid #d9a3ff;
             padding: 10px;
             background-color: #fff;
             margin-bottom: 15px;
         }
 
-       .chatbox h2 {
+        .chatbox h2 {
             margin-top: 0;
         }
 
         /* 音乐播放器样式（匹配主题） */
-       .music-player-container {
+        .music-player-container {
             width: 100%;
             margin: 20px auto 0;
             padding: 0 15px;
             box-sizing: border-box;
         }
 
-       .aplayer {
+        .aplayer {
             --aplayer-color: #d9a3ff !important; /* 进度条/图标色 */
             --aplayer-bg: #faf5ff !important;    /* 背景色 */
             --aplayer-text: #6a4c9c !important;  /* 文字色 */
@@ -284,14 +284,14 @@
             z-index: 1 !important; /* 避免被覆盖 */
         }
 
-       .aplayer-lrc-content {
+        .aplayer-lrc-content {
             color: #5F526E !important; /* 歌词色 */
             line-height: 2.2 !important; /* 增加行高，避免三种文字拥挤 */
             font-size: 13px !important;
         }
 
         /* 播放器加载失败提示 */
-       .player-error {
+        .player-error {
             text-align: center;
             padding: 20px;
             color: #6a4c9c;
@@ -370,4 +370,47 @@
             </div>
         </div>
 
-       
+    </div>
+
+    <script>
+    /* ===== 日历渲染（独立 script，前面代码报错也不影响它） ===== */
+    (function () {
+        function renderCalendar(year, month) {
+            var titleEl = document.getElementById('calendar-title');
+            var bodyEl = document.getElementById('calendar-body');
+            if (!titleEl || !bodyEl) return;
+
+            titleEl.textContent = year + ' 年 ' + (month + 1) + ' 月';
+
+            var firstDay = new Date(year, month, 1).getDay();        // 本月 1 号是星期几（0=周日）
+            var daysInMonth = new Date(year, month + 1, 0).getDate(); // 本月天数
+            var today = new Date();
+
+            var tds = [];
+            for (var i = 0; i < firstDay; i++) {
+                tds.push('<td>&nbsp;</td>');
+            }
+            for (var d = 1; d <= daysInMonth; d++) {
+                var isToday = today.getFullYear() === year &&
+                              today.getMonth() === month &&
+                              today.getDate() === d;
+                tds.push('<td' + (isToday ? ' class="today"' : '') + '>' + d + '</td>');
+            }
+            while (tds.length % 7 !== 0) {
+                tds.push('<td>&nbsp;</td>');
+            }
+
+            var rows = [];
+            for (var r = 0; r < tds.length / 7; r++) {
+                rows.push('<tr>' + tds.slice(r * 7, r * 7 + 7).join('') + '</tr>');
+            }
+            bodyEl.innerHTML = rows.join('');
+        }
+
+        var now = new Date();
+        renderCalendar(now.getFullYear(), now.getMonth());
+        window.renderCalendar = renderCalendar; // 想加「上一月/下一月」時可直接用
+    })();
+    </script>
+</body>
+</html>
